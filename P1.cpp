@@ -25,58 +25,81 @@ int main(){
 
         switch (pilihan){
             case 1:{ // Tambah Barang
-                // Nama Barang
-                cout << "Masukkan nama barang : ";
-                getline(cin, list_barang[jumlah_barang]);
+                bool tambah = true;
+                do
+                {
+                    // Nama Barang
+                    cout << "Masukkan nama barang : ";
+                    getline(cin, list_barang[jumlah_barang]);
 
-                // Jumlah Barang
-                cout << "Masukkan jumlah barang : ";
-                cin >> jumlah;
-                jumlah_perbarang[jumlah_barang] = jumlah;
-                
-                if (kapasitas < jumlah){
-                    cout << "Jumlah barang melebihi kapasitas!" << endl;
-                    break;
-                }
-                jumlah_barang++;
-                kapasitas -= jumlah;
+                    // Jumlah Barang
+                    cout << "Masukkan jumlah barang : ";
+                    cin >> jumlah;
+                    jumlah_perbarang[jumlah_barang] = jumlah;
+                    
+                    if (kapasitas < jumlah){
+                        cout << "Jumlah barang melebihi kapasitas!" << endl;
+                        break;
+                    }
+                    jumlah_barang++;
+                    kapasitas -= jumlah;
 
-                cout << "Barang berhasil ditambahkan!" << endl;
+                    cout << "Barang berhasil ditambahkan!" << endl;
+
+                    cout << "Apakah ingin menambah barang lagi? (y/n): ";
+                    char jawab;
+                    cin >> jawab;
+                    cin.ignore(); // mengabaikan newline setelah input karakter
+                    if (jawab == 'n' || jawab == 'N'){
+                        tambah = false;
+                    }
+                } while (tambah);
                 break;
             }
             case 2:{
-                cout << "Masukkan nama barang yang akan dihapus : ";
-                getline(cin, hapus_barang);
+                bool hapus = true;
+                do
+                {
+                    cout << "Masukkan nama barang yang akan dihapus : ";
+                    getline(cin, hapus_barang);
 
-                cout << "Masukkan jumlah barang yang akan dihapus : ";
-                cin >> jumlah;
+                    cout << "Masukkan jumlah barang yang akan dihapus : ";
+                    cin >> jumlah;
 
-                bool pencarian = false;
-                for (int i = 0; i < jumlah_barang; i++){
-                    if (list_barang[i] == hapus_barang){
-                        if (jumlah_perbarang[i] < jumlah){
-                            cout << "Jumlah barang yang dihapus melebihi stok!" << endl;
+                    bool pencarian = false;
+                    for (int i = 0; i < jumlah_barang; i++){
+                        if (list_barang[i] == hapus_barang){
+                            if (jumlah_perbarang[i] < jumlah){
+                                cout << "Jumlah barang yang dihapus melebihi stok!" << endl;
+                                pencarian = true;
+                                break;
+                            }
+                            jumlah_perbarang[i] -= jumlah;
+                            kapasitas += jumlah;
+                            if (jumlah_perbarang[i] <= 0){
+                                // Geser elemen array untuk menghapus item
+                                for (int j = i; j < jumlah_barang - 1; j++){
+                                    list_barang[j] = list_barang[j+1];
+                                    jumlah_perbarang[j] = jumlah_perbarang[j+1];
+                                }
+                                jumlah_barang--;
+                            }
+                            cout << "Barang berhasil dihapus!" << endl;
                             pencarian = true;
                             break;
                         }
-                        jumlah_perbarang[i] -= jumlah;
-                        kapasitas += jumlah;
-                        if (jumlah_perbarang[i] <= 0){
-                            // Geser elemen array untuk menghapus item
-                            for (int j = i; j < jumlah_barang - 1; j++){
-                                list_barang[j] = list_barang[j+1];
-                                jumlah_perbarang[j] = jumlah_perbarang[j+1];
-                            }
-                            jumlah_barang--;
-                        }
-                        cout << "Barang berhasil dihapus!" << endl;
-                        pencarian = true;
-                        break;
                     }
-                }
-                if (!pencarian){
-                    cout << "Barang tidak ditemukan!" << endl;
-                }
+                    if (!pencarian){
+                        cout << "Barang tidak ditemukan!" << endl;
+                    }
+                    cout << "Apakah ingin menghapus barang lagi? (y/n): ";
+                    char jawab;
+                    cin >> jawab;
+                    cin.ignore(); // mengabaikan newline setelah input karakter
+                    if (jawab == 'n' || jawab == 'N'){
+                        hapus = false;
+                    }
+                } while (hapus);
                 break;
             }
             
